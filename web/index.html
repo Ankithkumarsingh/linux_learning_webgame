@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BLP Wargame — Chapter 1: Getting Started (100 Levels)</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-title">BLP://WARGAME</div>
+        <div class="brand-sub">Beginning Linux Programming · Ch 1</div>
+      </div>
+
+      <div class="progress-box">
+        <div class="progress-row">
+          <span id="progress-label">0 / 100 Solved</span>
+          <span id="unlocked-label">Unlocked: L1</span>
+        </div>
+        <div class="progress-track">
+          <div id="progress-fill" class="progress-fill" style="width: 0%"></div>
+        </div>
+        <div class="sidebar-actions">
+          <button id="btn-jump-current" class="btn-small" title="Jump to highest unlocked level">Current Level</button>
+          <button id="btn-reset-all" class="btn-small btn-danger" title="Reset all progress back to Level 1">Reset All</button>
+        </div>
+      </div>
+
+      <nav id="level-nav" class="level-nav" aria-label="Chapter 1 Levels"></nav>
+    </aside>
+
+    <main class="main-pane">
+      <header class="level-header">
+        <div class="level-title-wrap">
+          <div class="badges">
+            <span id="badge-stage" class="badge badge-stage">Stage 1</span>
+            <span id="badge-mode" class="badge badge-mode">INVESTIGATE</span>
+            <span id="badge-status" class="badge badge-status">UNLOCKED</span>
+          </div>
+          <h1 id="level-title">Level 1 — Loading...</h1>
+          <div id="book-ref" class="book-ref"></div>
+        </div>
+        <div class="header-actions">
+          <button id="btn-reset-level" class="btn-secondary" title="Restore starter files for this level">Reset Workspace</button>
+        </div>
+      </header>
+
+      <section class="briefing-grid">
+        <div class="card goal-card">
+          <h2>Level Goal</h2>
+          <p id="level-goal"></p>
+          <div class="hint-wrap">
+            <button id="btn-toggle-hint" class="btn-link">Show Hint</button>
+            <div id="level-hint" class="hint-box hidden"></div>
+          </div>
+        </div>
+
+        <div class="card commands-card">
+          <h2>Commands / Concepts You May Need</h2>
+          <div id="level-commands" class="cmd-chips"></div>
+        </div>
+      </section>
+
+      <section class="workspace-split">
+        <div class="panel terminal-panel">
+          <div class="panel-header">
+            <span>Interactive Linux Terminal</span>
+            <div class="panel-tools">
+              <span id="cwd-pill" class="cwd-pill">~</span>
+              <button id="btn-clear-term" class="btn-tiny">Clear</button>
+            </div>
+          </div>
+          <div id="terminal-output" class="terminal-output"></div>
+          <form id="terminal-form" class="terminal-input-row" autocomplete="off">
+            <span id="terminal-prompt" class="terminal-prompt">ch01_L001@blp:~$</span>
+            <input
+              id="terminal-input"
+              type="text"
+              placeholder="Type a Linux command (e.g. ls, cat, gcc, ar, nm, ldd, man)..."
+              spellcheck="false"
+              autocapitalize="off"
+            />
+          </form>
+        </div>
+
+        <div class="panel editor-panel">
+          <div class="panel-header">
+            <span>Sandbox Files &amp; Editor</span>
+            <div class="panel-tools">
+              <button id="btn-new-file" class="btn-tiny">+ New File</button>
+              <button id="btn-save-file" class="btn-tiny btn-accent" disabled>Save (Ctrl+S)</button>
+            </div>
+          </div>
+          <div class="editor-body">
+            <div id="file-list" class="file-list"></div>
+            <div class="code-area-wrap">
+              <div id="editor-filename" class="editor-filename">Select a file to view or edit</div>
+              <textarea
+                id="code-editor"
+                class="code-editor"
+                spellcheck="false"
+                placeholder="Click a file on the left or click '+ New File' to write C / header / shell code..."
+                disabled
+              ></textarea>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="unlock-bar">
+        <div id="verify-wrap" class="verify-wrap hidden">
+          <button id="btn-verify" class="btn-verify">Run Gatekeeper Verify</button>
+          <span id="verify-status" class="verify-status"></span>
+        </div>
+        <form id="flag-form" class="flag-form" autocomplete="off">
+          <label for="flag-input" class="flag-label">Flag / Password:</label>
+          <input
+            id="flag-input"
+            type="text"
+            placeholder="Paste BLP1{...} flag to unlock next level"
+            spellcheck="false"
+          />
+          <button type="submit" class="btn-submit">Submit Flag</button>
+        </form>
+        <div id="flag-feedback" class="flag-feedback"></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
